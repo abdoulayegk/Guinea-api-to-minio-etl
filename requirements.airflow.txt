@@ -1,0 +1,27 @@
+# Airflow providers
+apache-airflow-providers-postgres==5.10.0
+apache-airflow-providers-http==4.8.0
+
+# Database
+psycopg2-binary==2.9.9
+
+# API requests
+requests==2.31.0
+
+# dbt integration
+dbt-core==1.7.4
+dbt-postgres==1.7.4
+
+# Data processing
+pandas==2.1.4
+numpy==1.26.2
+
+# Parquet support
+pyarrow==14.0.1
+fastparquet==2024.2.0
+
+# Object Storage
+minio==7.2.5
+
+# Utilities
+python-dotenv==1.0.0

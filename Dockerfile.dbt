@@ -1,0 +1,22 @@
+FROM python:3.11-slim
+
+# Install system dependencies
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    git \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install dbt
+RUN pip install --no-cache-dir \
+    dbt-core==1.7.4 \
+    dbt-postgres==1.7.4
+
+# Set working directory
+WORKDIR /usr/app/dbt
+
+# Copy dbt project
+COPY dbt_project /usr/app/dbt
+
+# Keep container running
+CMD ["tail", "-f", "/dev/null"]

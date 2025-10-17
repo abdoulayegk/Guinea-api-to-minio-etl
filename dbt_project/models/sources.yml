@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw weather data from Weatherstack API
+    database: weather_db
+    schema: raw
+    tables:
+      - name: weather_data
+        description: Raw weather observations
+        columns:
+          - name: id
+            description: Primary key
+            tests:
+              - unique
+              - not_null
+          - name: location
+            description: Location name
+            tests:
+              - not_null
+          - name: temperature
+            description: Temperature in Celsius
+          - name: observation_time
+            description: Time of observation
+          - name: created_at
+            description: Record creation timestamp
+            tests:
+              - not_null

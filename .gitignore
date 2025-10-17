@@ -1,0 +1,62 @@
+# Python bytecode
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env
+.env.*
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+pip-wheel-metadata/
+
+# Package and build artifacts
+build/
+dist/
+.eggs/
+*.egg-info/
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.tox/
+.nox/
+.cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Logs and runtime artifacts
+*.log
+airflow/logs/
+airflow/dag_processor_manager/
+airflow/scheduler/
+
+# dbt generated files
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+
+# Notebook noise
+notebooks/.ipynb_checkpoints/
+notebooks/*.csv
+
+# Data exports
+*.parquet
+*.feather
+*.msgpack
+weather_ml_data.csv
+
+# Local tooling
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS metadata
+.DS_Store
+Thumbs.db
