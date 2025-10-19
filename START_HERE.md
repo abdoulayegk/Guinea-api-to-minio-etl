@@ -2,12 +2,12 @@
 
 Welcome! This is your **complete, production-ready weather data engineering platform**.
 
-## 3-Step Quick Start
+## ⚡ 3-Step Quick Start
 
 ### Step 1: Get Your API Key (2 minutes)
 
-1. Go to https://weatherstack.com/
-2. Sign up for free (get 250-1000 API calls/month)
+1. Go to https://openweathermap.org/
+2. Sign up for free (get 1,000 API calls/day)
 3. Copy your API access key
 
 ### Step 2: Run Setup (3 minutes)
@@ -37,9 +37,9 @@ The setup script will:
 nano .env
 
 # Replace this line:
-WEATHERSTACK_API_KEY=your_api_key_here
+OPENWEATHER_API_KEY=your_api_key_here
 # With your actual key:
-WEATHERSTACK_API_KEY=abc123yourkeyhere
+OPENWEATHER_API_KEY=abc123yourkeyhere
 
 # Save and exit (Ctrl+X, then Y, then Enter)
 ```
@@ -60,7 +60,7 @@ WEATHERSTACK_API_KEY=abc123yourkeyhere
 2. Login with `admin` / `admin`
 3. Find the `weather_master_pipeline` DAG
 4. Click the toggle to enable it
-5. Click the > (play) button to trigger
+5. Click the ▶ (play) button to trigger
 6. Watch it run in the Graph view
 7. Wait 5-10 minutes for completion
 
@@ -260,7 +260,7 @@ open http://localhost:8080
 
 This isn't just a tutorial - it's a **complete, production-ready system** that includes:
 
-- **Real APIs**: Actual weather data from Weatherstack
+- **Real APIs**: Actual weather data from OpenWeatherMap
 - **Industry Tools**: Airflow, dbt, Superset - used by companies worldwide
 - **Best Practices**: Proper schemas, testing, documentation
 - **Docker Setup**: Isolated, reproducible, portable

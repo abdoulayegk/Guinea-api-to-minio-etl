@@ -6,7 +6,7 @@ A comprehensive data engineering project for collecting, processing, and visuali
 
 This project implements a complete data pipeline that:
 
-1. Fetches weather data from the Weatherstack API
+1. Fetches weather data from the OpenWeatherMap API
 2. Stores raw data in PostgreSQL
 3. Transforms data using dbt
 4. Orchestrates workflows with Apache Airflow
@@ -16,7 +16,7 @@ This project implements a complete data pipeline that:
 ## Architecture
 
 ```
-Weatherstack API
+OpenWeatherMap API
       ↓
 [Data Ingestion (Python)]
       ↓
@@ -34,7 +34,7 @@ Weatherstack API
 ## Prerequisites
 
 - Docker Desktop for Mac (latest version)
-- Weatherstack API key (free tier available at https://weatherstack.com/)
+- OpenWeatherMap API key (free tier available at https://openweathermap.org/)
 - At least 8GB RAM allocated to Docker
 - At least 20GB free disk space
 
@@ -59,19 +59,19 @@ cd /Users/balde/Desktop/Guinea/weatherData
 # Create environment file
 cp .env.example .env
 
-# Edit .env and add your Weatherstack API key
+# Edit .env and add your OpenWeatherMap API key
 nano .env
 # Replace 'your_api_key_here' with your actual API key
 ```
 
-### 3. Get Weatherstack API Key
+### 3. Get OpenWeatherMap API Key
 
-1. Visit https://weatherstack.com/
+1. Visit https://openweathermap.org/
 2. Sign up for a free account
 3. Copy your API access key
 4. Add it to your `.env` file:
    ```
-   WEATHERSTACK_API_KEY=your_actual_api_key_here
+   OPENWEATHER_API_KEY=your_actual_api_key_here
    ```
 
 ### 4. Build and Start Services
@@ -170,7 +170,6 @@ weatherData/
 1. Open Airflow UI: http://localhost:8080
 2. Log in with admin/admin
 3. Enable the following DAGs:
-
    - `weather_data_ingestion` - Runs hourly
    - `dbt_weather_transformation` - Runs every 6 hours
    - `weather_master_pipeline` - Orchestrates full pipeline every 6 hours
@@ -197,14 +196,12 @@ dbt docs generate --profiles-dir /usr/app/dbt
 1. Open Superset: http://localhost:8088
 2. Log in with admin/admin
 3. Add database connection:
-
    - Go to Data → Databases → + Database
    - Select PostgreSQL
    - SQLAlchemy URI: `postgresql://airflow:airflow@postgres:5432/weather_db`
    - Test connection and Save
 
 4. Create datasets:
-
    - Go to Data → Datasets → + Dataset
    - Select `weather_db` database
    - Select schema: `analytics`
@@ -314,18 +311,15 @@ docker-compose restart airflow-webserver
 ### Common Issues
 
 1. **Airflow webserver not starting**
-
    - Check logs: `docker-compose logs airflow-webserver`
    - Wait longer for database initialization
    - Restart: `docker-compose restart airflow-webserver`
 
 2. **DAG import errors**
-
    - Check DAG syntax: `docker-compose exec airflow-webserver airflow dags list`
    - View parsing errors in Airflow UI
 
 3. **Database connection issues**
-
    - Verify postgres is healthy: `docker-compose ps postgres`
    - Check credentials in `.env` file
    - Restart postgres: `docker-compose restart postgres`
@@ -378,7 +372,7 @@ Edit DAG files and modify `schedule_interval`:
 
 ## Best Practices
 
-1. **API Usage**: Free Weatherstack tier has limits (250-1000 requests/month)
+1. **API Usage**: Free OpenWeatherMap tier has limits (1,000 requests/day, 60/minute)
 2. **Data Retention**: Implement data retention policies for raw data
 3. **Monitoring**: Set up Airflow email alerts for failures
 4. **Security**: Change default passwords in production
@@ -386,7 +380,7 @@ Edit DAG files and modify `schedule_interval`:
 
 ## Resources
 
-- [Weatherstack API Documentation](https://weatherstack.com/documentation)
+- [OpenWeatherMap API Documentation](https://openweathermap.org/api)
 - [Apache Airflow Documentation](https://airflow.apache.org/docs/)
 - [dbt Documentation](https://docs.getdbt.com/)
 - [Apache Superset Documentation](https://superset.apache.org/docs/intro)

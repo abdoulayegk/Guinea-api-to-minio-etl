@@ -4,7 +4,7 @@
 
 A complete, production-ready data engineering solution for weather data collection, transformation, and visualization.
 
-## What You Have
+## 📦 What You Have
 
 ### Complete Docker Setup
 
@@ -19,7 +19,7 @@ A complete, production-ready data engineering solution for weather data collecti
 
 ```
 ┌──────────────────┐
-│ Weatherstack API │
+│OpenWeatherMap API│
 └────────┬─────────┘
          │ Hourly
          ↓
@@ -134,7 +134,7 @@ wait_for_transformation
 COMPLETE
 ```
 
-## Database Schema
+## 🗄 Database Schema
 
 ### Raw Schema (`raw`)
 
@@ -268,7 +268,7 @@ make restore-db FILE=backups/weather_db_xxx.sql    # Restore
 ### Day 1: Setup & Basics
 
 1.  Run `make init`
-2.  Add Weatherstack API key
+2.  Add OpenWeatherMap API key
 3.  Trigger first pipeline
 4.  Explore Airflow UI
 
@@ -319,7 +319,7 @@ docker-compose up -d
 
 **API rate limit**
 
-- Check Weatherstack dashboard
+- Check OpenWeatherMap dashboard
 - Reduce number of cities
 - Change schedule to less frequent
 
@@ -346,7 +346,7 @@ docker-compose exec postgres psql -U airflow -d weather_db
 
 ### Immediate
 
-1. Get Weatherstack API key
+1. Get OpenWeatherMap API key
 2. Run `make init`
 3. Trigger your first pipeline
 4. Explore the data

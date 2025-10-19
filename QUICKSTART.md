@@ -1,4 +1,4 @@
-#  Quick Start Guide
+# Quick Start Guide
 
 ## Overview
 
@@ -17,7 +17,7 @@ This is a complete weather data analytics platform using modern data engineering
 
 ### Features
 
-- Automated weather data collection from Weatherstack API
+- Automated weather data collection from OpenWeatherMap API
 - Data quality checks
 - Scheduled data transformations
 - Pre-built analytics models
@@ -29,12 +29,12 @@ This is a complete weather data analytics platform using modern data engineering
 ### Prerequisites
 
 1. **Docker Desktop** - [Download here](https://www.docker.com/products/docker-desktop/)
-2. **Weatherstack API Key** - [Get free key](https://weatherstack.com/) (250-1000 requests/month)
+2. **OpenWeatherMap API Key** - [Get free key](https://openweathermap.org/) (1,000 requests/day)
 
 ### Step 1: Get Your API Key
 
 ```
-1. Go to https://weatherstack.com/
+1. Go to https://openweathermap.org/
 2. Sign up for free account
 3. Copy your API access key
 ```
@@ -54,11 +54,11 @@ cd /Users/balde/Desktop/Guinea/weatherData
 
 The script will:
 
--  Check Docker installation
--  Create environment file
--  Build Docker images
--  Start all services
--  Initialize databases
+- Check Docker installation
+- Create environment file
+- Build Docker images
+- Start all services
+- Initialize databases
 
 ### Step 3: Add API Key
 
@@ -68,7 +68,7 @@ Edit the `.env` file:
 nano .env
 ```
 
-Replace `your_api_key_here` with your actual Weatherstack API key.
+Replace `your_api_key_here` with your actual OpenWeatherMap API key.
 
 ## Access Your Services
 
@@ -151,7 +151,7 @@ Replace `your_api_key_here` with your actual Weatherstack API key.
 ## Data Flow
 
 ```
-Weatherstack API
+OpenWeatherMap API
        ↓
    [Python Script]
        ↓
@@ -344,9 +344,9 @@ Edit DAG files:
 
 ### 1. API Usage
 
-- Free tier: 250-1000 requests/month
-- Hourly schedule = ~720 requests/month per city
-- Monitor usage on Weatherstack dashboard
+- Free tier: 1,000 requests/day, 60/minute
+- Hourly schedule = 24 requests/day per city
+- Monitor usage on OpenWeatherMap dashboard
 
 ### 2. Data Management
 
@@ -378,7 +378,7 @@ Edit DAG files:
 
 ## Resources
 
-- [Weatherstack API Docs](https://weatherstack.com/documentation)
+- [OpenWeatherMap API Docs](https://openweathermap.org/api)
 - [Airflow Documentation](https://airflow.apache.org/docs/)
 - [dbt Documentation](https://docs.getdbt.com/)
 - [Superset Documentation](https://superset.apache.org/docs/intro)

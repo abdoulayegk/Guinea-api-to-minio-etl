@@ -41,7 +41,7 @@ dag = DAG(
     'weather_master_pipeline',
     default_args=default_args,
     description='Master pipeline for weather data: ingestion -> transformation -> analytics',
-    schedule_interval='0 0 */3 * *',  # Run every 3 days at midnight
+    schedule_interval='@hourly',  # Run every hour
     catchup=False,
     tags=['weather', 'master', 'pipeline'],
 )

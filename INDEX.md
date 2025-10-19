@@ -114,7 +114,7 @@ Welcome to the Weather Data Analytics Platform! This index will help you find th
 
 13. **[OPENWEATHER_MIGRATION.md](OPENWEATHER_MIGRATION.md)** - API migration guide
 
-    - Migration from Weatherstack
+    - Migration from previous weather API
     - API comparison
     - Feature parity
 
@@ -327,7 +327,7 @@ make test           # Run health checks
 
 ### External Resources
 
-- [Weatherstack API Docs](https://weatherstack.com/documentation)
+- [OpenWeatherMap API Docs](https://openweathermap.org/api)
 - [Apache Airflow Docs](https://airflow.apache.org/docs/)
 - [dbt Docs](https://docs.getdbt.com/)
 - [Apache Superset Docs](https://superset.apache.org/docs/)

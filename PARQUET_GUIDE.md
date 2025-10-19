@@ -66,7 +66,7 @@ weather-data/
 - Optimized binary format
 - Includes metadata columns:
   - `ingestion_timestamp` - When data was saved
-  - `data_source` - Source of data (weatherstack_api)
+  - `data_source` - Source of data (openweathermap_api)
 - Partitioned by date (year/month/day)
 
 ## How to Read Parquet Files
@@ -154,7 +154,7 @@ print(result)
 ## Pipeline Flow
 
 ```
-Weatherstack API
+OpenWeatherMap API
        |
        v
   Fetch Weather Data

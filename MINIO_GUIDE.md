@@ -4,7 +4,7 @@
 
 This project collects weather data specifically for cities in Guinea using Docker, MinIO object storage, PostgreSQL, Apache Airflow, dbt, and JupyterLab.
 
-## Guinea Cities Tracked
+## 🗺 Guinea Cities Tracked
 
 The pipeline collects weather data for the following cities in Guinea:
 
@@ -17,11 +17,11 @@ The pipeline collects weather data for the following cities in Guinea:
 7. **Boke** - Boké Region capital
 8. **Siguiri** - Major city in Kankan Region
 
-## Architecture
+## 🏗 Architecture
 
 ```
 ┌─────────────────┐
-│ Weatherstack API│
+│OpenWeatherMap API│
 └────────┬────────┘
          │
          ▼
@@ -101,7 +101,7 @@ Run the MinIO setup DAG once to create the necessary buckets:
 
 The `weather_data_ingestion` DAG now:
 
-1. Fetches weather data from Weatherstack API
+1. Fetches weather data from OpenWeatherMap API
 2. **Saves raw JSON to MinIO** (NEW!)
 3. Transforms and inserts into PostgreSQL
 4. Runs quality checks
@@ -327,7 +327,7 @@ CITIES = [
 
 ## Additional Resources
 
-- [Weatherstack API Documentation](https://weatherstack.com/documentation)
+- [OpenWeatherMap API Documentation](https://openweathermap.org/api)
 - [MinIO Documentation](https://min.io/docs/minio/linux/index.html)
 - [Apache Airflow Documentation](https://airflow.apache.org/docs/)
 - [dbt Documentation](https://docs.getdbt.com/)
